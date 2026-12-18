@@ -33,6 +33,9 @@ jobs:
       - name: Generate site
         run: ./node_modules/@antora/cli/bin/antora generate --fetch --stacktrace antora-playbook.yml
 
+      - name: Serve the latest version of each component under /latest/
+        run: node add-latest-redirects.mjs docs
+
       - uses: actions/upload-pages-artifact@v3
         with:
           path: docs
